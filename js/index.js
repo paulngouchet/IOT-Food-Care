@@ -1,3 +1,4 @@
+// Script of the original CodePen page, shows random messages. The page used now has its own copy in index.html
 const messages = [
   'hey',
   'heyy',
@@ -24,11 +25,13 @@ const messages = [
 
 const messageList = document.querySelector('.message-list');
 
+// Return one of the messages above
 function randomMessage() {
   const i = Math.floor(Math.random() * messages.length);  // update this function to get data from the sensors
   return messages[i];
 }
 
+// Build one message bubble
 function buildMessage(message) {
   const li = document.createElement('li');
   li.classList.add('message');
@@ -53,6 +56,7 @@ function buildMessage(message) {
   return li;
 }
 
+// Move the list to the last message, in 10 small steps when animate is true
 function scrollToBottom(animate) {
   if (animate) {
     const distance = messageList.scrollHeight - messageList.scrollTop;
@@ -70,6 +74,7 @@ function scrollToBottom(animate) {
   }
 }
 
+// Add one message, then another one every 2 to 4 seconds when infinite is true
 function showMessage(infinite) {
   const message = randomMessage();
   messageList.appendChild(buildMessage(message));
@@ -81,6 +86,7 @@ function showMessage(infinite) {
   }
 }
 
+// People can ask their system for less animations
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 function handleReduceMotionChanged() {
   const animate = !motionQuery.matches;
