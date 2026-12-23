@@ -1,0 +1,21 @@
+{
+  "name": "iot-food-care",
+  "version": "1.0.0",
+  "description": "Monitoring the temperature, humidity and light of a food room",
+  "main": "communication.js",
+  "scripts": {
+    "start": "node communication.js",
+    "test": "node --test tests/*.js"
+  },
+  "dependencies": {
+    "express": "^4.22.0",
+    "express-rate-limit": "^8.7.6",
+    "socket.io": "^4.8.4"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}
